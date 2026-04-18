@@ -1,1 +1,127 @@
-<!DOCTYPE html>\n<html lang="en">\n<head>\n    <meta charset="UTF-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n    <title>Birthday Surprise</title>\n</head>\n<body>\n    <h1>🎉 Happy Birthday! 🎉</h1>\n    <p>Wishing you a day filled with love and joy.</p>\n    <p>Here's a little surprise for you!</p>\n    <img src="https://example.com/birthday-cake.jpg" alt="Birthday Cake">\n</body>\n</html>
+<!DOCTYPE html>
+<html>
+<head>
+<title>For My Love ❤️</title>
+
+<style>
+body {
+  background:#0b141a;
+  font-family: Arial;
+  color:white;
+  text-align:center;
+}
+
+.chat {
+  max-width:400px;
+  margin:20px auto;
+}
+
+.msg {
+  background:#202c33;
+  padding:10px;
+  margin:10px;
+  border-radius:10px;
+  width:fit-content;
+}
+
+.me {
+  background:#005c4b;
+  margin-left:auto;
+}
+
+button {
+  padding:10px 20px;
+  margin-top:20px;
+  border:none;
+  border-radius:10px;
+  background:#25d366;
+  color:white;
+}
+</style>
+
+</head>
+
+<body>
+
+<h2 id="title">🔐 Enter Password</h2>
+<input type="password" id="pass">
+<br>
+<button onclick="check()">Unlock ❤️</button>
+
+<div id="game" style="display:none;">
+  <h2 id="name"></h2>
+  <div class="chat" id="chatBox"></div>
+</div>
+
+<script>
+
+let name = "HER_NAME"; // 👈 CHANGE
+let password = "love123"; // 👈 CHANGE
+
+document.getElementById("name").innerText = name + " ❤️";
+
+function check(){
+  let input = document.getElementById("pass").value;
+  if(input === password){
+    document.getElementById("game").style.display="block";
+    document.getElementById("title").style.display="none";
+    document.querySelector("input").style.display="none";
+    document.querySelector("button").style.display="none";
+  } else {
+    alert("Hint: jo tum mujhe bolti ho 😏");
+  }
+}
+
+let messages = [
+"Hey " + name + " ❤️",
+"Aaj ka din special hai 😏",
+"Wait... surprise aa raha hai 🎁",
+"Tu meri life ka sabse important part hai 💖",
+"Jab tu smile karti hai... sab perfect ho jata hai 😍",
+"Distance kuch bhi ho... tu hamesha close hai ❤️",
+"Aaj sirf tera din hai 🎂",
+"Happy Birthday " + name + " 🎉💖",
+"I Love You So Much ❤️"
+];
+
+let i = 0;
+
+function startChat(){
+  let chat = document.getElementById("chatBox");
+
+  let interval = setInterval(()=>{
+    let div = document.createElement("div");
+    div.className = "msg me";
+    div.innerText = messages[i];
+    chat.appendChild(div);
+
+    i++;
+
+    if(i >= messages.length){
+      clearInterval(interval);
+      setTimeout(final,1500);
+    }
+  },1200);
+}
+
+function final(){
+  document.body.innerHTML += `
+  <h1>🎉 HAPPY BIRTHDAY ${name} ❤️</h1>
+  <h2>You are my everything 💖</h2>
+  <button onclick="love()">Tap me 💖</button>
+  `;
+}
+
+function love(){
+  document.body.innerHTML = `
+  <h1>😍 I LOVE YOU ${name} ❤️</h1>
+  <h2>Always & Forever 💖</h2>
+  `;
+}
+
+setTimeout(startChat,1000);
+
+</script>
+
+</body>
+</html>
